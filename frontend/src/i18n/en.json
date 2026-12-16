@@ -22,7 +22,7 @@
     "discover": "Discover",
     "calendar": "My Calendar",
     "hours": "Hours Log",
-    "orgDashboard": "Organization Dashboard",
+    "orgDashboard": "Dashboard",
     "events": "Events and Shifts",
     "roster": "Volunteer Roster",
     "kiosk": "Check-In Kiosk",
@@ -412,7 +412,7 @@
     "mobileViewHelp": "Show Rally Together at phone size with a tab bar at the bottom, the way it looks on a phone."
   },
   "org": {
-    "dashboardTitle": "Organization Dashboard",
+    "dashboardTitle": "Dashboard",
     "heroSub": "Your events, shifts and volunteers in one place, with the shifts that need people first.",
     "manageEvents": "Manage events",
     "metrics": "Key numbers",

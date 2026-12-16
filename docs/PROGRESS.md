@@ -229,7 +229,7 @@ Not checked in the packaged app: reading a live SignUpGenius or SignUp.com page 
 
 - The app is now called **Rally Together** everywhere people see it: the window title, sidebar, setup, tour, help articles, messages, PDFs and diagnostics. Code names (`RallyBridge`, module names) are unchanged. The data folder (`%APPDATA%\Rally`) and the keychain service name stay "Rally" so existing data and saved keys still load.
 - New logo (`frontend/src/components/Logo.tsx`, same drawing in `frontend/public/favicon.svg`): two linked rings (white and navy) on the bright-blue tile, woven so each passes over the other once. The weave redraws whole rings with a tile-colored gap (the white one clipped to the top half) instead of short arcs, so the crossings have no notches.
-- Sidebar and page titles are spelled out in Title Case: My Calendar, Hours Log, Organization Dashboard, Events and Shifts, Volunteer Roster, Check-In Kiosk. Help articles use the same names.
+- Sidebar and page titles are spelled out in Title Case: My Calendar, Hours Log, Dashboard (renamed from Organization Dashboard on 2026-12-16 so it fits on one line), Events and Shifts, Volunteer Roster, Check-In Kiosk. Help articles use the same names.
 
 ## UI overhaul: clean dashboard (2026-12-16)
 

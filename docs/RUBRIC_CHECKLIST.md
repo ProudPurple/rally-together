@@ -37,7 +37,7 @@ and what is still left for the team. Screenshots are in `docs/screenshots/` (`li
 | --- | --- | --- |
 | 0:00 to 0:45 | Problem and the prompt's three verbs | Title slide |
 | 0:45 to 2:45 | Volunteer journey | Home, Discover, Opportunity, My Calendar, Hours Log, Check In |
-| 2:45 to 4:15 | Organizer journey | Organization Dashboard (at-risk shift), Find volunteers, Check-In Kiosk, Volunteer Roster |
+| 2:45 to 4:15 | Organizer journey | Dashboard (at-risk shift), Find volunteers, Check-In Kiosk, Volunteer Roster |
 | 4:15 to 5:15 | Reports and data storage | Reports (build, chart, export PDF), schema slide |
 | 5:15 to 6:15 | Architecture, language choice, validation | Architecture slide, live validation example |
 | 6:15 to 7:00 | Stretch features and close | Mobile view, high-contrast theme, help assistant |

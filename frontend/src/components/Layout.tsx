@@ -124,7 +124,7 @@ export function Layout() {
         >
           {t("app.skipToContent")}
         </a>
-        <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col gap-5 border-r border-side-line bg-side px-3 py-5 text-side-ink">
+        <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-5 border-r border-side-line bg-side px-3 py-5 text-side-ink">
           <Link
             to={mode === "organizer" ? "/org" : "/"}
             className="flex items-center gap-2.5 rounded-md px-1.5 text-side-strong"
