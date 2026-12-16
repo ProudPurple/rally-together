@@ -6,6 +6,18 @@ nonprofit organizers tools to recruit, organize and manage volunteers.
 
 See `docs/BUILD_PLAN.md` for the full plan and `CONTRIBUTING.md` for project rules.
 
+## Download (teammates start here)
+
+**[Download Rally Together for Windows](https://github.com/ProudPurple/rally-together/releases/latest/download/RallyTogether-windows.zip)** (about 85 MB)
+
+1. Click the link above. The zip downloads straight away; you don't need a GitHub account.
+2. Right-click the zip, choose **Extract All**, and extract it anywhere, for example the Desktop.
+3. Open the `RallyTogether` folder and double-click `RallyTogether.exe`.
+4. On the last setup step choose **Explore with demo data instead** to see the app filled in.
+
+To work on the code instead, see [Run from source](#run-from-source). To get the code as a zip with no git, use
+the green **Code** button on GitHub, then **Download ZIP**.
+
 ## Install the built app (no Python needed)
 
 1. Copy `RallyTogether-windows.zip` to the computer and unzip it anywhere, for example to the Desktop.
