@@ -1,0 +1,4 @@
+# Keep LF line endings on every machine so the Prettier and Ruff checks pass on Windows too.
+* text=auto eol=lf
+*.png binary
+*.ico binary
