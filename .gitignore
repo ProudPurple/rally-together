@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.spec
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.tsbuildinfo

@@ -1,0 +1,16 @@
+{
+  "app": {
+    "name": "Rally Together",
+    "tagline": "Recluta, organiza y gestiona voluntarios en un solo lugar.",
+    "loading": "Cargando…",
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "nav": {
+    "volunteer": "Voluntario",
+    "organizer": "Organizador",
+    "home": "Inicio",
+    "discover": "Descubrir",
+    "settings": "Configuración",
+    "help": "Ayuda"
+  }
+}

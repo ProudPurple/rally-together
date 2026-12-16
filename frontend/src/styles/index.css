@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/*
+ * Theme tokens for the "Slate workspace" look (Direction B, chosen 2026-12-15): a dark navy
+ * icon sidebar, a cool light-gray workspace, white tiles, sans-serif display type and one
+ * cobalt accent. Utilities like bg-surface / text-ink read these variables and each theme
+ * overrides them. Every text/background pair meets WCAG 2.1 AA (ratios in docs/ARCHITECTURE.md).
+ *
+ * Corner rule (one scale for the whole app): controls such as buttons, inputs, nav items,
+ * chips and badges use 10px (rounded-md); tiles, cards and panels 12px (rounded-lg/xl);
+ * sheets and dialogs 16px (rounded-2xl/3xl); icon-only buttons, rings and bars are round.
+ */
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1rem;
+
+  --color-page: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-sunken: #eef1f5;
+  --color-ink: #141b26;
+  --color-muted: #4f5b6b;
+  --color-line: #dde3ea;
+  --color-field: #7b8594;
+  --color-accent: #1f5fd0;
+  --color-accent-strong: #184ba6;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #e6eefc;
+  --color-bright: #2f7bea;
+  --color-hero: #e6eefc;
+  --color-hero-ink: #141b26;
+  --color-hero-muted: #3f4b5c;
+  --color-ok: #1f6b3a;
+  --color-ok-soft: #ddf3e4;
+  --color-warn: #8a4b08;
+  --color-warn-soft: #fcebcf;
+  --color-danger: #b42318;
+  --color-danger-soft: #fde4e1;
+  --color-focus: #2563eb;
+
+  /* The sidebar keeps its own dark palette in every theme except high contrast. */
+  --color-side: #0f1b2d;
+  --color-side-ink: #c9d3e3;
+  --color-side-strong: #ffffff;
+  --color-side-line: #22324b;
+  --color-side-sunken: #1b2a42;
+  --color-side-active: #22365a;
+  --color-side-active-ink: #ffffff;
+  --color-side-mark: #6aa8ff;
+  --color-side-pick: #ffffff;
+  --color-side-pick-ink: #0f1b2d;
+
+  --shadow-card: 0 1px 2px rgb(20 27 38 / 0.05), 0 8px 24px -14px rgb(20 27 38 / 0.2);
+
+  /* Chart series (validated categorical order; see docs/ARCHITECTURE.md). */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+  --color-series-4: #f2a600;
+  --color-series-5: #ee7fac;
+  --color-series-6: #008a17;
+  --color-series-7: #6a4ce2;
+  --color-series-8: #ec4647;
+}
+
+[data-theme="dark"] {
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+  --color-series-4: #d28e05;
+  --color-series-5: #e24d8b;
+  --color-series-6: #0aac23;
+  --color-series-7: #9887ef;
+  --color-series-8: #eb6263;
+  --color-page: #0d131c;
+  --color-surface: #151d29;
+  --color-sunken: #1c2634;
+  --color-ink: #eef2f7;
+  --color-muted: #a9b4c4;
+  --color-line: #29364a;
+  --color-field: #6f7f96;
+  --color-accent: #8db8ff;
+  --color-accent-strong: #b7d1ff;
+  --color-accent-ink: #0d131c;
+  --color-accent-soft: #1a2a44;
+  --color-bright: #6aa8ff;
+  --color-hero: #1a2a44;
+  --color-hero-ink: #eef2f7;
+  --color-hero-muted: #b4c0d2;
+  --color-ok: #8be0a8;
+  --color-ok-soft: #133523;
+  --color-warn: #ffd18a;
+  --color-warn-soft: #3a2a0d;
+  --color-danger: #ffa79e;
+  --color-danger-soft: #3d1714;
+  --color-focus: #ffd166;
+  --color-side: #080d14;
+  --color-side-ink: #b4c0d2;
+  --color-side-strong: #ffffff;
+  --color-side-line: #1c2634;
+  --color-side-sunken: #131c29;
+  --color-side-active: #1a2a44;
+  --color-side-active-ink: #ffffff;
+  --color-side-mark: #6aa8ff;
+  --color-side-pick: #eef2f7;
+  --color-side-pick-ink: #080d14;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -14px rgb(0 0 0 / 0.6);
+}
+
+[data-theme="contrast"] {
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
+  --color-series-3: #00a888;
+  --color-series-4: #d28e05;
+  --color-series-5: #e24d8b;
+  --color-series-6: #0aac23;
+  --color-series-7: #9887ef;
+  --color-series-8: #eb6263;
+  --color-page: #000000;
+  --color-surface: #000000;
+  --color-sunken: #000000;
+  --color-ink: #ffffff;
+  --color-muted: #ffffff;
+  --color-line: #ffffff;
+  --color-field: #ffffff;
+  --color-accent: #ffff00;
+  --color-accent-strong: #ffff00;
+  --color-accent-ink: #000000;
+  --color-accent-soft: #000000;
+  --color-bright: #ffff00;
+  --color-hero: #000000;
+  --color-hero-ink: #ffffff;
+  --color-hero-muted: #ffffff;
+  --color-ok: #7cfc00;
+  --color-ok-soft: #000000;
+  --color-warn: #ffff00;
+  --color-warn-soft: #000000;
+  --color-danger: #ff8080;
+  --color-danger-soft: #000000;
+  --color-focus: #00ffff;
+  --color-side: #000000;
+  --color-side-ink: #ffffff;
+  --color-side-strong: #ffffff;
+  --color-side-line: #ffffff;
+  --color-side-sunken: #000000;
+  --color-side-active: #ffff00;
+  --color-side-active-ink: #000000;
+  --color-side-mark: #ffff00;
+  --color-side-pick: #ffff00;
+  --color-side-pick-ink: #000000;
+  --shadow-card: none;
+}
+
+html {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+}
+
+/* Display headings: Segoe UI Variable Display, tight tracking, weight for hierarchy. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-weight: 650;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+/* Tactile press on buttons, off under reduced motion (see the rules at the end). */
+button:not(:disabled):active,
+a[data-button]:active {
+  transform: translateY(1px);
+}
+
+/* Focus outline always visible (accessibility requirement). */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Headings and <main> get focus from code (tabindex=-1) so screen readers announce them;
+   they are not controls, so they should not show a focus box. */
+/* Easier-to-read option: a plain humanist sans with wider letter, word and line spacing. */
+[data-readable-font="true"] body,
+[data-readable-font="true"] .font-display,
+[data-readable-font="true"] h1,
+[data-readable-font="true"] h2,
+[data-readable-font="true"] h3 {
+  font-family: Verdana, "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+}
+[data-readable-font="true"] p,
+[data-readable-font="true"] li {
+  line-height: 1.75;
+}
+
+/* "Always show focus": the ring also appears after mouse clicks, not just keyboard moves. */
+[data-focus-always="true"] :focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+td,
+th {
+  vertical-align: middle;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

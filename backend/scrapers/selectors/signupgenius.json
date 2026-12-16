@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "verified_against_live_page": false,
+  "note": "Selectors for public SignUpGenius signup pages. Confirm them against a real public signup with scripts/make_fixture.py before the competition, then set verified_against_live_page to true.",
+  "wait_for": "table.SUGtableouter, table.sugtable",
+  "signup_title": "h1.SUGtitle, h1",
+  "org_name": ".SUGorganizer, .sugorganizer",
+  "row": "table.SUGtableouter tr.SUGrow, table.sugtable tbody tr",
+  "fields": {
+    "date": "td.SUGdate, td.sugdate",
+    "time": "td.SUGtime, td.sugtime",
+    "item": ".SUGitem, .sugitem",
+    "slots": ".SUGslots, .sugslots",
+    "location": ".SUGlocation, .suglocation"
+  }
+}

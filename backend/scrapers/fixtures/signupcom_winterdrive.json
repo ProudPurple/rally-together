@@ -1,0 +1,20 @@
+{
+  "title": "Winter Drive Helpers",
+  "org_name": "Hosted by Maple Street Food Bank",
+  "url": "https://signup.com/go/fictionalWinterHelpers",
+  "groups": [
+    {
+      "date": "Saturday, January 16, 2027",
+      "rows": [
+        {"time": "9:00 AM - 12:00 PM", "item": "Coat Sorting", "location": "412 Maple Street Warehouse", "slots": "3 of 6 spots filled"},
+        {"time": "10:00 AM - 1:00 PM", "item": "Bake sale table", "location": "Maple Street Library lobby", "slots": "4 needed"}
+      ]
+    },
+    {
+      "date": "Sunday, January 24, 2027",
+      "rows": [
+        {"time": "2:00 PM - 5:00 PM", "item": "Thank-you card writing", "location": "412 Maple Street Warehouse", "slots": "Full - 5 of 5 spots filled"}
+      ]
+    }
+  ]
+}

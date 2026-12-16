@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "verified_against_live_page": false,
+  "note": "Selectors for public SignUp.com volunteer pages. Written against a fictional fixture shaped like a signup page; confirm them against a real public signup with scripts/make_fixture.py before the competition, then set verified_against_live_page to true.",
+  "wait_for": ".date-group, [data-testid='date-group']",
+  "signup_title": "h1.activity-title, h1",
+  "org_name": ".activity-organizer, [data-testid='organizer']",
+  "group": ".date-group, [data-testid='date-group']",
+  "group_date": ".date-header, [data-testid='date-header']",
+  "row": ".slot-row, [data-testid='slot']",
+  "fields": {
+    "time": ".slot-time",
+    "item": ".slot-name",
+    "location": ".slot-location",
+    "slots": ".slot-status"
+  }
+}

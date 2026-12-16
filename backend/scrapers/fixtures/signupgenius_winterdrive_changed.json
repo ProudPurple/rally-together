@@ -1,0 +1,35 @@
+{
+  "title": "Winter Coat & Food Drive",
+  "org_name": "Maple Street Food Bank",
+  "url": "https://www.signupgenius.com/go/fictional-winter-drive",
+  "rows": [
+    {
+      "date": "01/16/2027 (Sat.)",
+      "time": "9:00am - 12:00pm",
+      "item": "Coat sorting",
+      "slots": "2 of 6 slots filled",
+      "location": "412 Maple Street Warehouse"
+    },
+    {
+      "date": null,
+      "time": null,
+      "item": "Food check-in table",
+      "slots": "1 of 2 slots filled",
+      "location": "412 Maple Street Warehouse"
+    },
+    {
+      "date": null,
+      "time": "12:30pm - 3:00pm",
+      "item": "Coat sorting",
+      "slots": "5 of 6 slots filled",
+      "location": "412 Maple Street Warehouse"
+    },
+    {
+      "date": "01/17/2027 (Sun.)",
+      "time": "1:00pm - 4:00pm",
+      "item": "Delivery drivers",
+      "slots": "4 slots",
+      "location": "412 Maple Street Warehouse"
+    }
+  ]
+}

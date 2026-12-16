@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Direction B - Slate workspace</title>
+<style>
+/* Direction B (overhaul): a product-tool look. Dark navy sidebar, cool neutral workspace,
+   sans display type (Segoe UI Variable Display, built into Windows 11, so it works offline),
+   one cobalt accent, 12px radius everywhere, a bento grid instead of a stacked page. */
+:root{--page:#f4f6f9;--surface:#fff;--sunken:#eef1f5;--ink:#141b26;--muted:#4f5b6b;--line:#dde3ea;--side:#0f1b2d;--sideInk:#c9d3e3;--accent:#1f5fd0;--accentSoft:#e6eefc;
+--display:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--shadow:0 1px 2px rgb(20 27 38/.05),0 8px 24px -14px rgb(20 27 38/.18)}
+html,body{height:100%}*{box-sizing:border-box;margin:0}body{font:15px/1.5 var(--sans);background:var(--page);color:var(--ink)}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100%}
+aside{background:var(--side);color:var(--sideInk);padding:20px 14px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px var(--display);color:#fff}
+.mode{display:grid;grid-template-columns:1fr 1fr;background:#1b2a42;border-radius:10px;padding:3px;font-size:13px;font-weight:600;text-align:center}
+.mode span{padding:6px;border-radius:8px}.mode .on{background:#fff;color:var(--side)}
+nav a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;font-weight:600;font-size:14px}
+nav a.on{background:#22365a;color:#fff;box-shadow:inset 3px 0 0 #6aa8ff}
+nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+main{padding:28px 36px 44px;max-width:1180px}
+header{display:flex;justify-content:space-between;align-items:end;gap:20px}
+h1{font:600 34px/1.15 var(--display);letter-spacing:-.02em}
+.sub{color:var(--muted);margin-top:4px}
+.btns{display:flex;gap:10px}
+.btn{border-radius:12px;padding:9px 18px;font-weight:600;border:1px solid var(--accent);transition:transform .15s}.btn:active{transform:scale(.98)}
+.p{background:var(--accent);color:#fff}.s{color:var(--accent);background:var(--surface)}
+.bento{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:24px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.next{grid-row:span 2;display:flex;flex-direction:column;gap:14px}
+.label{font-size:13px;font-weight:600;color:var(--muted)}
+.feature{background:var(--accentSoft);border-radius:12px;padding:18px}
+.feature h2{font:600 24px/1.2 var(--display);letter-spacing:-.01em;margin:4px 0}
+.m{color:var(--muted);font-size:14px}
+.list .r{display:flex;justify-content:space-between;gap:12px;padding:10px 0}.list .r+.r{border-top:1px solid var(--line)}
+.t{font-weight:600}
+.num{font:600 40px/1 var(--display);letter-spacing:-.02em;margin-top:8px}
+.ring{display:flex;align-items:center;gap:14px;margin-top:8px}
+h3{font:600 20px var(--display);margin:30px 0 12px}
+.sugg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.s-row{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--accentSoft);display:grid;place-items:center;color:var(--accent)}
+.ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.pill{font-size:12px;font-weight:600;border-radius:8px;padding:3px 8px;background:#ddf3e4;color:#1f6b3a}
+</style></head><body><div class="app">
+<aside><div class="brand"><svg width="30" height="30" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#2F7BEA"/><circle cx="19" cy="24" r="9.5" fill="none" stroke="#fff" stroke-width="4.5"/><circle cx="29" cy="24" r="9.5" fill="none" stroke="#163255" stroke-width="4.5"/></svg>Rally Together</div>
+<div class="mode"><span class="on">Volunteer</span><span>Organizer</span></div>
+<nav><a class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</a><a><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Discover</a><a><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>My Calendar</a><a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours Log</a><a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a><a><svg viewBox="0 0 24 24"><path d="M10 14l4-4M8 12l-2 2a3 3 0 004 4l2-2M16 12l2-2a3 3 0 00-4-4l-2 2"/></svg>Sources</a></nav></aside>
+<main>
+<header><div><h1>Good afternoon, Jamie</h1><p class="sub">Three shifts this week. One new opening matches your interests.</p></div>
+<div class="btns"><span class="btn s">Log hours</span><span class="btn p">Find an opening</span></div></header>
+<div class="bento">
+<div class="tile next"><span class="label">Next up</span>
+<div class="feature"><span class="m">Wed, Dec 16, 5:00 PM - 7:30 PM</span><h2>Holiday Meal Packing</h2><span class="m">Maple Street Food Bank, 410 Maple St</span></div>
+<div class="list"><div class="r"><div><div class="t">Holiday Meal Packing</div><div class="m">Maple Street Food Bank</div></div><span class="m">Fri, Dec 18, 1:00 PM</span></div>
+<div class="r"><div><div class="t">Shelter Clean-up Day</div><div class="m">Riverbend Animal Rescue</div></div><span class="m">Mon, Dec 21, 9:00 AM</span></div></div></div>
+<div class="tile"><span class="label">Goal progress</span><div class="ring"><svg width="72" height="72" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#eef1f5" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#1f5fd0" stroke-width="12" stroke-dasharray="143 251" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg><div><div class="num" style="font-size:30px;margin:0">57%</div><span class="m">23 of 40 hours</span></div></div></div>
+<div class="tile"><span class="label">Verified hours</span><div class="num">23</div><span class="m">5 self-reported to confirm</span></div>
+<div class="tile" style="grid-column:span 2"><span class="label">Recent slot alert</span><p class="t" style="margin-top:8px">A spot opened on Saturday Pantry Distribution</p><span class="m">Maple Street Food Bank, 2 hours ago</span></div>
+</div>
+<h3>Suggested for you</h3>
+<div class="sugg">
+<div class="s-row"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h18l-2 13H5zM8 7V5a4 4 0 018 0v2"/></svg></span><div><div class="t">Mobile Pantry Route</div><div class="m">Maple Street Food Bank, Thu, Dec 31</div></div><span class="pill">17 open</span></div>
+<div class="s-row"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="4"/><circle cx="6" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="12" cy="5" r="2"/></svg></span><div><div class="t">Dog Walking Morning</div><div class="m">Riverbend Animal Rescue, Sat, Dec 19</div></div><span class="pill">4 open</span></div>
+</div></main></div></body></html>

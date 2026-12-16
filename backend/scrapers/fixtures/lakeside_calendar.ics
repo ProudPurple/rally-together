@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lakeside Literacy Project//Volunteer Calendar//EN
+X-WR-CALNAME:Lakeside Literacy Project
+BEGIN:VEVENT
+UID:lakeside-reading-buddies-20270112@example.org
+DTSTAMP:20261201T120000Z
+DTSTART:20270112T230000Z
+DTEND:20270113T003000Z
+SUMMARY:Reading Buddies
+LOCATION:Lakeside Community Library
+DESCRIPTION:Read one-on-one with early readers.
+CATEGORIES:literacy,kids
+END:VEVENT
+BEGIN:VEVENT
+UID:lakeside-book-sort-20270116@example.org
+DTSTAMP:20261201T120000Z
+DTSTART:20270116T150000Z
+DTEND:20270116T180000Z
+SUMMARY:Book Sort
+LOCATION:Lakeside Community Library
+CATEGORIES:literacy,sorting
+END:VEVENT
+BEGIN:VEVENT
+UID:lakeside-closed-20270118@example.org
+DTSTAMP:20261201T120000Z
+DTSTART;VALUE=DATE:20270118
+SUMMARY:Library closed (holiday)
+END:VEVENT
+END:VCALENDAR
