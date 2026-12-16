@@ -78,7 +78,7 @@ function ArticleView({ slug }: { slug: string }) {
       >
         {t("help.allArticles")}
       </Link>
-      <h2 id="article-h" className="mb-1 text-3xl">
+      <h2 id="article-h" className="mb-1 text-2xl">
         {data.title}
       </h2>
       <p className="mb-5 text-muted">{data.summary}</p>

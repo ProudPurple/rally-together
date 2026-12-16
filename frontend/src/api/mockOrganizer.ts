@@ -1,3 +1,4 @@
+import { MOCK_QR } from "./mockQrData";
 /**
  * Browser mock for the organizer methods (events, shifts, roster people, kiosk).
  * Same rules as the Python services, in miniature, so the UI can be built and tested
@@ -232,13 +233,29 @@ function forecastRow(sh: MShift): ForecastRow | null {
   };
 }
 
-function mockQr(link: string): string {
-  // A stand-in picture (it doesn't encode `link`) (the desktop app draws a real QR code with Python's qrcode).
+/**
+ * A real, scannable QR code for an event's check-in link, drawn from the grids that
+ * scripts/gen_mock_qr.py made with the same library the desktop app uses. Events with no
+ * stored grid fall back to an empty white square rather than a fake pattern.
+ */
+function mockQr(eventId: number): string {
+  const rows = (MOCK_QR[eventId] ?? "").split(" ").filter(Boolean);
+  const size = rows.length;
+  const pad = 2;
+  const cells: string[] = [];
+  rows.forEach((hex, y) => {
+    const bits = BigInt(`0x${hex}`)
+      .toString(2)
+      .padStart(hex.length * 4, "0");
+    const offset = bits.length - size;
+    for (let x = 0; x < size; x++) {
+      if (bits[offset + x] === "1") cells.push(`M${x + pad} ${y + pad}h1v1h-1z`);
+    }
+  });
+  const box = size + pad * 2;
   const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">` +
-    `<rect width="10" height="10" fill="#fff"/><rect x="1" y="1" width="3" height="3"/>` +
-    `<rect x="6" y="1" width="3" height="3"/><rect x="1" y="6" width="3" height="3"/>` +
-    `<desc>${link}</desc></svg>`;
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box} ${box}" shape-rendering="crispEdges">` +
+    `<rect width="${box}" height="${box}" fill="#fff"/><path d="${cells.join("")}" fill="#000"/></svg>`;
   return `data:image/svg+xml;base64,${btoa(svg)}`;
 }
 
@@ -447,7 +464,7 @@ export const organizerMock: Pick<
     const row = (e: (typeof s.events)[number], opensAt: number | null): EventQr => {
       const link = `rallytogether://checkin?event=${e.id}`;
       const opens_at = opensAt === null ? null : new Date(opensAt).toISOString();
-      return { event_id: e.id, title: e.title, org_name: e.org, link, qr: mockQr(link), opens_at };
+      return { event_id: e.id, title: e.title, org_name: e.org, link, qr: mockQr(e.id), opens_at };
     };
     const ids = new Set(
       s.shifts

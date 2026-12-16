@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T12:00:00Z",
+  "title": "Design System: Rally Together",
+  "extensions": {
+    "colorMeta": {
+      "page": { "role": "neutral", "displayName": "Cool Page", "canonical": "#f6f8fa", "tonalRamp": ["#1b1f24", "#2e343c", "#4a525d", "#6b7480", "#959ea9", "#c3c9d1", "#e6eaee", "#f6f8fa"] },
+      "surface": { "role": "neutral", "displayName": "Card White", "canonical": "#ffffff", "tonalRamp": ["#1f2226", "#33383e", "#50565e", "#737a83", "#9ca2aa", "#c8ccd1", "#eceef1", "#ffffff"] },
+      "sunken": { "role": "neutral", "displayName": "Sunken", "canonical": "#f3f5f8", "tonalRamp": ["#1b1f26", "#2e343e", "#4a525f", "#6b7482", "#959eab", "#c3c9d2", "#e4e8ee", "#f3f5f8"] },
+      "ink": { "role": "neutral", "displayName": "Slate Ink", "canonical": "#1a1f36", "tonalRamp": ["#1a1f36", "#2c3352", "#454d6e", "#646c8c", "#8a91ac", "#b4b9cc", "#dcdfe9", "#f3f4f8"] },
+      "muted": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#525c6e", "tonalRamp": ["#1d2128", "#2f3540", "#434b59", "#525c6e", "#7a8495", "#a6aebb", "#d2d6dd", "#f0f2f5"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#e3e8ee", "tonalRamp": ["#1c2027", "#30363f", "#4c535e", "#6e7682", "#98a0ab", "#c3cad3", "#e3e8ee", "#f4f6f9"] },
+      "field": { "role": "neutral", "displayName": "Field Gray", "canonical": "#8a94a6", "tonalRamp": ["#1d2128", "#323844", "#4e5665", "#6c7586", "#8a94a6", "#adb5c2", "#d3d8e0", "#f0f2f6"] },
+      "accent": { "role": "primary", "displayName": "Action Blue", "canonical": "#2563eb", "tonalRamp": ["#0f1f4d", "#1a3378", "#1d4ed8", "#2563eb", "#5b8af0", "#93b4f6", "#c7d8fb", "#eaf1fe"] },
+      "accent-strong": { "role": "primary", "displayName": "Pressed Blue", "canonical": "#1d4ed8", "tonalRamp": ["#0f1f4d", "#1a3378", "#1d4ed8", "#2563eb", "#5b8af0", "#93b4f6", "#c7d8fb", "#eaf1fe"] },
+      "accent-ink": { "role": "primary", "displayName": "On Blue", "canonical": "#ffffff", "tonalRamp": ["#1f2226", "#33383e", "#50565e", "#737a83", "#9ca2aa", "#c8ccd1", "#eceef1", "#ffffff"] },
+      "accent-soft": { "role": "primary", "displayName": "Blue Tint", "canonical": "#eaf1fe", "tonalRamp": ["#0f1f4d", "#1a3378", "#1d4ed8", "#2563eb", "#5b8af0", "#93b4f6", "#c7d8fb", "#eaf1fe"] },
+      "ok": { "role": "status", "displayName": "Ok", "canonical": "#1b6b3a", "tonalRamp": ["#0c2a17", "#134a28", "#1b6b3a", "#2f8a52", "#5aad7a", "#90cfa6", "#c4e8d0", "#e3f5e9"] },
+      "ok-soft": { "role": "status", "displayName": "Ok Tint", "canonical": "#e3f5e9", "tonalRamp": ["#0c2a17", "#134a28", "#1b6b3a", "#2f8a52", "#5aad7a", "#90cfa6", "#c4e8d0", "#e3f5e9"] },
+      "warn": { "role": "status", "displayName": "Warn", "canonical": "#8a4b08", "tonalRamp": ["#2e1903", "#573005", "#8a4b08", "#b06514", "#d38a3a", "#e8b474", "#f5d9ad", "#fdf0d8"] },
+      "warn-soft": { "role": "status", "displayName": "Warn Tint", "canonical": "#fdf0d8", "tonalRamp": ["#2e1903", "#573005", "#8a4b08", "#b06514", "#d38a3a", "#e8b474", "#f5d9ad", "#fdf0d8"] },
+      "danger": { "role": "status", "displayName": "Danger", "canonical": "#b42318", "tonalRamp": ["#3a0b07", "#6b150e", "#b42318", "#d1453a", "#e5776e", "#f2a8a1", "#f9d2ce", "#fdecea"] },
+      "danger-soft": { "role": "status", "displayName": "Danger Tint", "canonical": "#fdecea", "tonalRamp": ["#3a0b07", "#6b150e", "#b42318", "#d1453a", "#e5776e", "#f2a8a1", "#f9d2ce", "#fdecea"] },
+      "focus": { "role": "primary", "displayName": "Focus Ring", "canonical": "#2563eb", "tonalRamp": ["#0f1f4d", "#1a3378", "#1d4ed8", "#2563eb", "#5b8af0", "#93b4f6", "#c7d8fb", "#eaf1fe"] },
+      "side": { "role": "neutral", "displayName": "Sidebar", "canonical": "#f1f4f8", "tonalRamp": ["#1a1f27", "#2d3440", "#3e4a5e", "#5e6a7e", "#8a95a7", "#bac2ce", "#e6ebf2", "#f1f4f8"] },
+      "side-ink": { "role": "neutral", "displayName": "Sidebar Ink", "canonical": "#3e4a5e", "tonalRamp": ["#1a1f27", "#2d3440", "#3e4a5e", "#5e6a7e", "#8a95a7", "#bac2ce", "#e6ebf2", "#f1f4f8"] },
+      "side-strong": { "role": "neutral", "displayName": "Sidebar Strong", "canonical": "#1a1f36", "tonalRamp": ["#1a1f36", "#2c3352", "#454d6e", "#646c8c", "#8a91ac", "#b4b9cc", "#dcdfe9", "#f3f4f8"] },
+      "side-sunken": { "role": "neutral", "displayName": "Sidebar Sunken", "canonical": "#e6ebf2", "tonalRamp": ["#1a1f27", "#2d3440", "#3e4a5e", "#5e6a7e", "#8a95a7", "#bac2ce", "#e6ebf2", "#f1f4f8"] },
+      "src-signupgenius": { "role": "source", "displayName": "SignUpGenius", "canonical": "#c2410c", "tonalRamp": ["#3b1404", "#6e2507", "#c2410c", "#e0622c", "#ec8c62", "#f5b799", "#fadccd", "#fdf0ea"] },
+      "src-signupcom": { "role": "source", "displayName": "SignUp.com", "canonical": "#0f766e", "tonalRamp": ["#05271f", "#0a4a44", "#0f766e", "#2a968d", "#5cb6ae", "#93d2cc", "#c7e9e6", "#e8f6f5"] },
+      "src-googleforms": { "role": "source", "displayName": "Google Forms", "canonical": "#7e22ce", "tonalRamp": ["#260a3f", "#4a1580", "#7e22ce", "#9a4ee0", "#b47fea", "#cfaef3", "#e7d6f9", "#f6effd"] },
+      "src-ical": { "role": "source", "displayName": "iCal", "canonical": "#0369a1", "tonalRamp": ["#01223a", "#024468", "#0369a1", "#2a8bc2", "#5eaad6", "#94c9e7", "#c8e3f3", "#ebf5fb"] },
+      "src-csv": { "role": "source", "displayName": "CSV", "canonical": "#a21caf", "tonalRamp": ["#330838", "#611168", "#a21caf", "#bf47cb", "#d27bdb", "#e4aeea", "#f2d6f4", "#fbeffc"] },
+      "src-rally": { "role": "source", "displayName": "Added by hand", "canonical": "#475569", "tonalRamp": ["#171c23", "#2b3340", "#475569", "#64748b", "#8a97aa", "#b4bdca", "#dce1e8", "#f1f4f7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The single page h1 and the Home greeting." },
+      "stat": { "displayName": "Stat", "purpose": "The key number inside a StatCard, tabular figures." },
+      "headline": { "displayName": "Headline", "purpose": "Card and section h2s, opportunity card titles." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, list titles at 600, form labels at 500." },
+      "small": { "displayName": "Small", "purpose": "Secondary lines, stat labels, help text, breadcrumbs." },
+      "label": { "displayName": "Label", "purpose": "Badge text and table column headers." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08)", "purpose": "Every resting lifted surface: cards, buttons, active nav tile, mode pick." },
+      { "name": "card-dark", "value": "0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px -2px rgb(0 0 0 / 0.5)", "purpose": "Card shadow in the dark theme." },
+      { "name": "overlay", "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)", "purpose": "Dialogs and the mobile More sheet." },
+      { "name": "tab-bar", "value": "0 -4px 20px rgba(20,27,38,0.08)", "purpose": "Mobile bottom tab bar." }
+    ],
+    "motion": [
+      { "name": "nav-slide", "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Active sidebar tile and mobile tab pill slide to the new page." },
+      { "name": "press", "value": "translateY(1px)", "purpose": "Tactile press on enabled buttons." },
+      { "name": "color-transition", "value": "transition-colors 150ms", "purpose": "Button and card hover." },
+      { "name": "reduced-motion", "value": "animation: none; transition: none", "purpose": "Applied by the app setting or the OS preference." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on a screen, such as Find an opening.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Find an opening</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; font: 600 1rem/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; padding: 8px 16px; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-btn-primary { background: #2563eb; color: #ffffff; border: 1px solid #2563eb; box-shadow: 0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08); } .ds-btn-primary:hover { background: #1d4ed8; } .ds-btn-primary:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A second action beside the primary, such as Log hours.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Log hours</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; font: 600 1rem/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; padding: 8px 16px; cursor: pointer; transition: background-color 150ms; } .ds-btn-secondary { background: #ffffff; color: #1a1f36; border: 1px solid #e3e8ee; box-shadow: 0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08); } .ds-btn-secondary:hover { background: #f3f5f8; } .ds-btn-secondary:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; } .ds-btn-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Ghost and Danger Buttons",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis text action and destructive outline action.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn ds-btn-ghost\">View all</button><button class=\"ds-btn ds-btn-danger\">Cancel signup</button></div>",
+      "css": ".ds-row { display: flex; gap: 8px; } .ds-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; font: 600 1rem/1.5 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; padding: 8px 16px; cursor: pointer; background: transparent; transition: background-color 150ms; } .ds-btn-ghost { color: #2563eb; border: 1px solid transparent; } .ds-btn-ghost:hover { background: #eaf1fe; } .ds-btn-danger { color: #b42318; border: 1px solid #b42318; } .ds-btn-danger:hover { background: #fdecea; } .ds-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Stat Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One key number with label, optional progress bar and note.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-stat-label\">Goal progress</p><p class=\"ds-stat-value\">57%</p><div class=\"ds-bar\"><div class=\"ds-bar-fill\" style=\"width:57%\"></div></div><p class=\"ds-stat-note\">23 verified of 40 hours</p></div>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 4px; width: 220px; background: #ffffff; border: 1px solid #e3e8ee; border-radius: 8px; padding: 20px; box-shadow: 0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08); font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-card p { margin: 0; } .ds-stat-label { font-size: 0.875rem; font-weight: 600; color: #525c6e; } .ds-stat-value { font-size: 2rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.025em; color: #1a1f36; font-variant-numeric: tabular-nums; } .ds-bar { margin-top: 4px; height: 6px; border-radius: 9999px; background: #f3f5f8; overflow: hidden; } .ds-bar-fill { height: 100%; border-radius: 9999px; background: #2563eb; } .ds-stat-note { font-size: 0.875rem; color: #525c6e; }"
+    },
+    {
+      "name": "Source Badge",
+      "kind": "chip",
+      "refersTo": "source-badge",
+      "description": "Signature: the signup site's color dot beside its name.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-src\"><span class=\"ds-dot\" style=\"background:#c2410c\"></span>SignUpGenius</span><span class=\"ds-src\"><span class=\"ds-dot\" style=\"background:#a21caf\"></span>CSV</span><span class=\"ds-src\"><span class=\"ds-dot\" style=\"background:#0369a1\"></span>iCal</span></div>",
+      "css": ".ds-row { display: flex; gap: 8px; } .ds-src { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid #e3e8ee; background: #ffffff; border-radius: 6px; padding: 2px 8px; font: 600 0.8125rem/1.4 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; color: #1a1f36; } .ds-dot { display: inline-block; width: 10px; height: 10px; border-radius: 9999px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Calendar Chip",
+      "kind": "custom",
+      "refersTo": "source-badge",
+      "description": "Signature: a shift in the month grid, filled with its source color.",
+      "html": "<div class=\"ds-cell\"><span class=\"ds-day\">16</span><a class=\"ds-chip\" href=\"#\" style=\"background:#c2410c\"><b>2:00 PM</b> Pantry Shift</a><a class=\"ds-chip\" href=\"#\" style=\"background:#0f766e\"><b>6:00 PM</b> Tutoring</a></div>",
+      "css": ".ds-cell { width: 150px; height: 112px; border: 1px solid #e3e8ee; background: #ffffff; padding: 4px; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; gap: 4px; } .ds-day { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9999px; background: #2563eb; color: #ffffff; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-chip { display: block; border-radius: 6px; padding: 4px 6px; font-size: 0.875rem; color: #ffffff; text-decoration: none; } .ds-chip b { font-weight: 600; font-variant-numeric: tabular-nums; } .ds-chip:hover { filter: brightness(1.1); } .ds-chip:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Text pills for spots, verification and source health.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-ok\"><svg viewBox=\"0 0 256 256\" width=\"14\" height=\"14\"><path d=\"M40 144l56 56L216 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"28\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Verified</span><span class=\"ds-badge ds-warn\">Full</span><span class=\"ds-badge ds-neutral\">Self</span><span class=\"ds-badge ds-accent\">Ages 14+</span></div>",
+      "css": ".ds-row { display: flex; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; border: 1px solid transparent; border-radius: 6px; padding: 2px 10px; font: 600 0.75rem/1.33 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-ok { background: #e3f5e9; color: #1b6b3a; border-color: #1b6b3a; } .ds-warn { background: #fdf0d8; color: #8a4b08; border-color: #8a4b08; } .ds-neutral { background: #f3f5f8; color: #1a1f36; } .ds-accent { background: #eaf1fe; color: #1d4ed8; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled input with help and error text.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-hours\">Hours</label><input id=\"ds-hours\" class=\"ds-input\" value=\"2.5\"><p class=\"ds-help\">Up to 24 hours per entry.</p></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; width: 280px; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-label { font-weight: 500; color: #1a1f36; } .ds-input { border: 1px solid #8a94a6; background: #ffffff; color: #1a1f36; border-radius: 6px; padding: 10px 16px; font: inherit; font-size: 1rem; } .ds-input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; } .ds-input[aria-invalid=true] { border: 2px solid #b42318; } .ds-help { margin: 0; font-size: 0.875rem; color: #525c6e; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Light sidebar with mode switch and icon links; the active link sits on a raised white tile.",
+      "html": "<nav class=\"ds-side\"><div class=\"ds-mode\"><button class=\"ds-pick\" aria-pressed=\"true\">Volunteer</button><button aria-pressed=\"false\">Organizer</button></div><a class=\"ds-link ds-active\" href=\"#\"><svg viewBox=\"0 0 256 256\" width=\"18\" height=\"18\"><path d=\"M40 112l88-72 88 72v104H40z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"24\" stroke-linejoin=\"round\"/></svg>Home</a><a class=\"ds-link\" href=\"#\"><svg viewBox=\"0 0 256 256\" width=\"18\" height=\"18\"><rect x=\"40\" y=\"48\" width=\"176\" height=\"168\" rx=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"16\"/><path d=\"M40 96h176\" stroke=\"currentColor\" stroke-width=\"16\"/></svg>My Calendar</a></nav>",
+      "css": ".ds-side { width: 232px; background: #f1f4f8; border-right: 1px solid #e3e8ee; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #e6ebf2; border-radius: 8px; padding: 4px; margin-bottom: 16px; } .ds-mode button { border: 0; background: transparent; border-radius: 6px; padding: 6px 8px; font: 600 0.875rem/1.4 inherit; font-family: inherit; color: #3e4a5e; cursor: pointer; } .ds-mode .ds-pick { background: #ffffff; color: #1a1f36; box-shadow: 0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08); } .ds-link { display: flex; align-items: center; gap: 12px; border: 1px solid transparent; border-radius: 6px; padding: 8px 12px; font-size: 0.9375rem; font-weight: 600; color: #3e4a5e; text-decoration: none; } .ds-link:hover { background: #e6ebf2; color: #1a1f36; } .ds-link:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; } .ds-active { background: #ffffff; border-color: #e3e8ee; color: #1d4ed8; box-shadow: 0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08); } .ds-active:hover { background: #ffffff; color: #1d4ed8; }"
+    },
+    {
+      "name": "Date Block",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Google Calendar style day label leading each shift row.",
+      "html": "<div class=\"ds-date\"><span class=\"ds-wd\">Wed</span><span class=\"ds-d\">16</span><span class=\"ds-m\">Dec</span></div>",
+      "css": ".ds-date { display: flex; flex-direction: column; align-items: center; width: 48px; line-height: 1; font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; } .ds-wd { font-size: 0.8125rem; font-weight: 600; color: #525c6e; text-transform: uppercase; } .ds-d { margin-top: 4px; font-size: 1.5rem; font-weight: 600; color: #1a1f36; font-variant-numeric: tabular-nums; } .ds-m { margin-top: 2px; font-size: 0.8125rem; color: #525c6e; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Merged Calendar",
+    "overview": "Rally Together is the category-standard dashboard, built to the craft of Stripe's dashboard and Google Calendar. It does not chase novelty. White cards sit on a cool near-white page. A light sidebar sits one step cooler. Slate ink carries the text, and one blue carries every action and selection.\n\nThe one idea the system owns is source color. Each signup site keeps one color everywhere it appears: as a dot on a badge, a dot in a list row, and a filled chip in the month grid. A judge can follow one site from Home to Discover to Calendar by color alone, but the site name always sits beside the dot.\n\nEverything else stays quiet so that idea and the key numbers read from across a room. The system ships in three themes (light, dark, high contrast) and every text pair meets WCAG 2.1 AA.",
+    "keyCharacteristics": [
+      "Cool near-white page, white cards, hairline borders, a soft two-layer shadow.",
+      "One blue accent, used only for actions, links, selection and progress.",
+      "Fixed source colors per signup site, always paired with the site's name.",
+      "One sans family (Segoe UI Variable), weight for hierarchy, tabular figures for numbers.",
+      "Small corners: 6px controls, 8px cards and dialogs, 12px mobile sheets.",
+      "Motion only shows a change of state."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Blue means \"you can act here\" or \"this is selected\". If an element is blue and does nothing, it is wrong.", "section": "colors" },
+      { "name": "The Named Dot Rule", "body": "A source color never appears without the source's name next to it, or a legend on the same screen. Color is never the only cue.", "section": "colors" },
+      { "name": "The Fixed Source Rule", "body": "Each signup site has exactly one color, read through `sourceColor()`. Never pick a source color inline or reuse one for something else.", "section": "colors" },
+      { "name": "The Weight Not Size Rule", "body": "Separate levels with weight (400, 600, 650) before reaching for a bigger size.", "section": "typography" },
+      { "name": "The Border Plus Shadow Rule", "body": "A lifted surface always has both the hairline border and the card shadow. Never a shadow alone, never a heavier shadow on a resting card.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use Action Blue (#2563eb) only for actions, links, selection and progress.",
+      "Do read source colors through `sourceColor()` and always put the source name next to the dot.",
+      "Do give every lifted surface both the hairline border (#e3e8ee) and the card shadow.",
+      "Do use tabular figures for stats, tables, times and dates.",
+      "Do keep corners at 6px for controls, 8px for cards and dialogs, 12px for sheets.",
+      "Do pair every status color with text or an icon.",
+      "Do check every new color pair for AA in light, dark and high contrast, and add the token to all three theme blocks.",
+      "Do limit motion to showing a change of state, and let Reduce motion turn it off."
+    ],
+    "donts": [
+      "Don't add a second accent color or use blue as decoration.",
+      "Don't invent a new source color or reuse a source color for anything else.",
+      "Don't show color as the only signal for a source, a status or a clash.",
+      "Don't add a second font family or download web fonts; the app must work offline.",
+      "Don't use emoji, non-ASCII symbols or em-dashes in interface text.",
+      "Don't use heavy or hard offset shadows, gradients, or large corner radii on cards.",
+      "Don't add small uppercase kicker labels above headings.",
+      "Don't hard-code text; every string goes through `frontend/src/i18n/`."
+    ]
+  }
+}

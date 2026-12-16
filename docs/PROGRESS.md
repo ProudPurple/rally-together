@@ -231,6 +231,18 @@ Not checked in the packaged app: reading a live SignUpGenius or SignUp.com page 
 - New logo (`frontend/src/components/Logo.tsx`, same drawing in `frontend/public/favicon.svg`): two linked rings (white and navy) on the bright-blue tile, woven so each passes over the other once. The weave redraws whole rings with a tile-colored gap (the white one clipped to the top half) instead of short arcs, so the crossings have no notches.
 - Sidebar and page titles are spelled out in Title Case: My Calendar, Hours Log, Organization Dashboard, Events and Shifts, Volunteer Roster, Check-In Kiosk. Help articles use the same names.
 
+## UI overhaul: clean dashboard (2026-12-16)
+
+Made with the impeccable design skill: a product brief (`PRODUCT.md`), a side-by-side page of three directions (team schedule card, transit map, the usual), and the team picked the clean standard dashboard. Details are in ARCHITECTURE.md "Visual design" and `DESIGN.md`.
+
+- New tokens in `index.css`: light sidebar, white cards with soft shadows, slate text, one blue accent, 8px corners.
+- Source colors: every signup site has one color, shown as a dot on badges, Home's shift list and the calendar.
+- Home and the Organization Dashboard now open with a row of key numbers, then lists. Progress rings were replaced by numbers with a thin bar. The tile fade-in animation was removed.
+- Discover cards dropped the large picture tile for a small icon, so more openings fit on screen.
+- Hours Log and the volunteer page use the same number cards.
+- Fixed: table cells could not be top-aligned (a global rule beat Tailwind's `align-top`), so calendar day numbers floated mid-cell.
+- The browser preview's kiosk now shows real, scannable QR codes. `scripts/gen_mock_qr.py` draws them with the same library the app uses and stores them in `frontend/src/api/mockQrData.ts`.
+
 ## Known bugs
 
 None open.

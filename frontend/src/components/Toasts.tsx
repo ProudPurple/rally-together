@@ -44,7 +44,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto rounded-lg border-l-4 bg-surface p-3 text-ink shadow-lg ${TONE_CLASS[toast.tone]}`}
+            className={`pointer-events-auto rounded-lg border bg-surface p-3 text-ink shadow-card ${TONE_CLASS[toast.tone]}`}
           >
             <div className="flex items-start justify-between gap-2">
               <p className="flex items-center gap-2 font-semibold">

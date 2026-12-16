@@ -19,16 +19,19 @@ export function OpportunityCardView({
   const H = headingLevel === 2 ? "h2" : "h3";
   const art = categoryArt(card.category);
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-card transition-transform focus-within:ring-[3px] focus-within:ring-[var(--color-focus)] hover:-translate-y-0.5">
-      <div className={`relative grid h-44 place-items-center ${art.tint}`}>
-        <Icon name={art.icon} className="h-28 w-28" strokeWidth={1.4} />
-        <div className="absolute top-3 left-3">
-          <SourceBadge type={card.source_type} />
-        </div>
+    <article className="group relative flex flex-col rounded-lg border border-line bg-surface p-5 shadow-card transition-colors focus-within:ring-[3px] focus-within:ring-[var(--color-focus)] hover:border-field">
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <span
+          aria-hidden="true"
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-md ${art.tint}`}
+        >
+          <Icon name={art.icon} className="h-5 w-5" />
+        </span>
+        <SourceBadge type={card.source_type} />
       </div>
-      <div className="flex flex-1 flex-col gap-1.5 p-5">
+      <div className="flex flex-1 flex-col gap-1">
         <p className="text-sm font-medium text-muted">{card.org_name}</p>
-        <H className="font-display text-xl leading-snug font-semibold">
+        <H className="text-lg leading-snug font-semibold">
           <Link
             to={`/opportunity/${card.id}`}
             className="text-ink after:absolute after:inset-0 after:content-[''] hover:underline focus-visible:outline-none"
@@ -59,12 +62,12 @@ export function OpportunityCardView({
 export function OpportunityRow({ card }: { card: OpportunityCard }) {
   const art = categoryArt(card.category);
   return (
-    <li className="relative flex gap-4 rounded-lg border border-line bg-surface p-4 shadow-card focus-within:ring-[3px] focus-within:ring-[var(--color-focus)]">
+    <li className="relative flex items-center gap-4 px-5 py-3.5 focus-within:ring-[3px] focus-within:ring-[var(--color-focus)] focus-within:ring-inset hover:bg-sunken">
       <span
         aria-hidden="true"
-        className={`grid h-12 w-12 shrink-0 place-items-center rounded-md ${art.tint}`}
+        className={`grid h-10 w-10 shrink-0 place-items-center rounded-md ${art.tint}`}
       >
-        <Icon name={art.icon} className="h-7 w-7" strokeWidth={1.8} />
+        <Icon name={art.icon} className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">
         <h3 className="leading-snug font-semibold">
@@ -84,7 +87,7 @@ export function OpportunityRow({ card }: { card: OpportunityCard }) {
             .join(", ")}
         </p>
       </div>
-      <div className="shrink-0 self-center">
+      <div className="shrink-0">
         <SpotsBadge open={card.open_spots_total} />
       </div>
     </li>

@@ -8,6 +8,7 @@ import {
   Badge,
   Button,
   Card,
+  StatCard,
   EmptyState,
   ErrorState,
   Loading,
@@ -222,23 +223,16 @@ export function OrgPersonPage() {
         crumbs={[{ label: t("org.rosterTitle"), to: "/org/roster" }, { label: data.display_name }]}
       />
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <Card as="div" className="flex flex-col justify-between gap-2">
-          <p className="text-sm text-muted">{t("hours.total")}</p>
-          <p className="text-3xl font-bold">{data.total_hours}</p>
-        </Card>
-        <Card as="div" className="flex flex-col justify-between gap-2">
-          <p className="text-sm text-muted">{t("org.reliability")}</p>
-          <p className="text-3xl font-bold">
-            {data.reliability.score === null ? "-" : `${Math.round(data.reliability.score * 100)}%`}
-          </p>
-          <p className="text-sm text-muted">
-            {t("common.of", { a: data.reliability.attended, b: data.reliability.counted })}
-          </p>
-        </Card>
-        <Card as="div" className="flex flex-col justify-between gap-2">
-          <p className="text-sm text-muted">{t("org.signups")}</p>
-          <p className="text-3xl font-bold">{data.signups.length}</p>
-        </Card>
+        <StatCard as="div" label={t("hours.total")} value={String(data.total_hours)} />
+        <StatCard
+          as="div"
+          label={t("org.reliability")}
+          value={
+            data.reliability.score === null ? "-" : `${Math.round(data.reliability.score * 100)}%`
+          }
+          note={t("common.of", { a: data.reliability.attended, b: data.reliability.counted })}
+        />
+        <StatCard as="div" label={t("org.signups")} value={String(data.signups.length)} />
       </div>
       <div className="grid [&>*]:min-w-0 gap-6 xl:grid-cols-2">
         <Card aria-labelledby="ps-h">

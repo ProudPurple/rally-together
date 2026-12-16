@@ -10,6 +10,7 @@ import {
   Badge,
   Button,
   Card,
+  StatCard,
   EmptyState,
   ErrorState,
   Loading,
@@ -367,10 +368,7 @@ export default function Hours() {
             ["hours.selfReported", totals.self],
           ] as const
         ).map(([label, value]) => (
-          <Card key={label} as="div" className="flex flex-col justify-between gap-2">
-            <p className="text-sm text-muted">{t(label)}</p>
-            <p className="text-3xl font-bold">{value}</p>
-          </Card>
+          <StatCard key={label} as="div" label={t(label)} value={String(value)} />
         ))}
       </div>
       {!ledger.ok && (

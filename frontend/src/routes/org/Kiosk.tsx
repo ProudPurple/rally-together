@@ -172,14 +172,14 @@ function EventQrCodes() {
           ? t("kiosk.qrNextHelp", { when: `${formatDay(opensAt)}, ${formatTime(opensAt)}` })
           : t("kiosk.qrHelp")}
       </p>
-      <ul className="flex flex-wrap gap-6">
+      <ul className="flex flex-wrap justify-center gap-10">
         {data.map((q) => (
           <li key={q.event_id}>
             <figure className="flex flex-col items-center gap-2">
               <img
                 src={q.qr}
                 alt={t("kiosk.qrAlt", { title: q.title })}
-                className="h-48 w-48 rounded-lg border border-line bg-white p-2"
+                className="h-80 w-80 rounded-lg border border-line bg-white p-3"
               />
               <figcaption className="text-center">
                 <span className="block text-lg font-semibold">{q.title}</span>

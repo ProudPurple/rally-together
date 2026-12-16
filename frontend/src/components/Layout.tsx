@@ -36,15 +36,15 @@ const SHARED_NAV: NavItem[] = [
   ["/settings", "nav.settings", "gear"],
 ];
 
-// The active link gets a lighter fill plus a 3px bar on its left edge, so the state is
-// shown by shape as well as color. The fill is one shared element (layoutId) that slides
-// to the new link on navigation; Reduce motion makes it jump instead.
+// The current page's link sits on a raised white tile with blue text and a bolder icon, so the
+// state reads by shape and weight as well as color. The tile is one shared element (layoutId)
+// that slides to the new link in 200ms; Reduce motion makes it jump instead.
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold ${
+  `relative flex items-center gap-3 rounded-md px-3 py-2 text-[0.9375rem] font-semibold ${
     isActive ? "text-side-active-ink" : "text-side-ink hover:bg-side-sunken hover:text-side-strong"
   }`;
 
-/** One sidebar link: the sliding highlight sits behind its icon and label. */
+/** One sidebar link: the sliding tile sits behind its icon and label. */
 function SideLink({
   to,
   label,
@@ -64,11 +64,15 @@ function SideLink({
             <motion.span
               layoutId="side-active"
               aria-hidden="true"
-              className="absolute inset-0 rounded-md bg-side-active shadow-[inset_3px_0_0_var(--color-side-mark)]"
-              transition={{ type: "spring", stiffness: 500, damping: 40 }}
+              className="absolute inset-0 rounded-md border border-side-line bg-side-active shadow-card"
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             />
           )}
-          <Icon name={icon} className="relative h-[18px] w-[18px]" strokeWidth={1.8} />
+          <Icon
+            name={icon}
+            className="relative h-[18px] w-[18px]"
+            strokeWidth={isActive ? 2.4 : 2}
+          />
           <span className="relative">{label}</span>
         </>
       )}
@@ -120,21 +124,19 @@ export function Layout() {
         >
           {t("app.skipToContent")}
         </a>
-        <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col gap-5 bg-side px-3.5 py-5 text-side-ink">
+        <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col gap-5 border-r border-side-line bg-side px-3 py-5 text-side-ink">
           <Link
             to={mode === "organizer" ? "/org" : "/"}
             className="flex items-center gap-2.5 rounded-md px-1.5 text-side-strong"
           >
-            <Logo className="h-9 w-9 shrink-0" />
-            <span className="font-display text-lg leading-tight font-semibold">
-              {t("app.name")}
-            </span>
+            <Logo className="h-8 w-8 shrink-0" />
+            <span className="text-[1.0625rem] leading-tight font-semibold">{t("app.name")}</span>
           </Link>
           <div
             role="group"
             data-tour="mode"
             aria-label={t("nav.modeLabel")}
-            className="grid grid-cols-2 gap-1 rounded-md bg-side-sunken p-1"
+            className="grid grid-cols-2 gap-1 rounded-lg bg-side-sunken p-1"
           >
             {(["volunteer", "organizer"] as const).map((m) => (
               <button
@@ -143,7 +145,7 @@ export function Layout() {
                 onClick={() =>
                   setMode.mutate(m, { onSuccess: () => navigate(m === "organizer" ? "/org" : "/") })
                 }
-                className={`rounded-sm px-2 py-1.5 text-sm font-semibold ${mode === m ? "bg-side-pick text-side-pick-ink shadow-sm" : "text-side-ink hover:text-side-strong"}`}
+                className={`rounded-md px-2 py-1.5 text-sm font-semibold ${mode === m ? "bg-side-pick text-side-pick-ink shadow-card" : "text-side-ink hover:text-side-strong"}`}
               >
                 {t(`nav.${m}`)}
               </button>
@@ -184,16 +186,16 @@ export function Layout() {
               data-tour="help"
               aria-label={t("nav.helpButton")}
               title={t("nav.helpButton")}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-lg font-bold text-accent shadow-card hover:bg-accent-soft"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-accent shadow-card hover:bg-accent-soft"
             >
-              ?
+              <Icon name="questionMark" className="h-5 w-5" strokeWidth={2.4} />
             </Link>
           </div>
           <main
             id="main"
             data-tour="main"
             tabIndex={-1}
-            className="mx-auto w-full max-w-6xl flex-1 px-9 pb-16"
+            className="mx-auto w-full max-w-6xl flex-1 px-8 pb-16"
           >
             <Outlet />
           </main>

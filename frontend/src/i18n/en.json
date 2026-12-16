@@ -141,7 +141,11 @@
     "logHours": "Log hours",
     "verifiedTitle": "Verified hours",
     "selfCount_one": "Plus {{count}} self-reported hour",
-    "selfCount_other": "Plus {{count}} self-reported hours"
+    "selfCount_other": "Plus {{count}} self-reported hours",
+    "keyNumbers": "Key numbers",
+    "upcomingCount": "Upcoming shifts",
+    "openCalendar": "Open my calendar",
+    "sourcesCount": "Connected sources"
   },
   "reasons": {
     "matches_interest": "Matches your interest: {{tag}}",
@@ -204,7 +208,8 @@
     "conflict": "Conflict",
     "conflictWith": "Overlaps {{title}}",
     "more": "+{{count}} more",
-    "findOpening": "Find an opening"
+    "findOpening": "Find an opening",
+    "legend": "Signup sites"
   },
   "hours": {
     "title": "Hours Log",

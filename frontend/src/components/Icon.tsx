@@ -23,6 +23,7 @@ import {
   PencilSimple,
   QrCode,
   Question,
+  QuestionMark,
   SquaresFour,
   Star,
   Users,
@@ -67,6 +68,7 @@ const ICONS = {
   chart: ChartBar,
   link: LinkSimple,
   help: Question,
+  questionMark: QuestionMark,
   gear: Gear,
 } satisfies Record<string, PhosphorIcon>;
 

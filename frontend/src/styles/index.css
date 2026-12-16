@@ -1,63 +1,64 @@
 @import "tailwindcss";
 
 /*
- * Theme tokens for the "Slate workspace" look (Direction B, chosen 2026-12-15): a dark navy
- * icon sidebar, a cool light-gray workspace, white tiles, sans-serif display type and one
- * cobalt accent. Utilities like bg-surface / text-ink read these variables and each theme
- * overrides them. Every text/background pair meets WCAG 2.1 AA (ratios in docs/ARCHITECTURE.md).
+ * Theme tokens: the clean category-standard dashboard (chosen 2026-12-16), held to the craft of
+ * Stripe's dashboard and Google Calendar. White surfaces on a cool near-white page, a light
+ * second-neutral sidebar, slate ink, one blue accent for actions and selection only, hairline
+ * borders with a soft offset shadow, 8px corners, one sans family. The one signature is
+ * Google-Calendar-style source colors: every signup site keeps its own color everywhere.
+ * Every text/background pair meets WCAG 2.1 AA (ratios in docs/ARCHITECTURE.md).
  *
- * Corner rule (one scale for the whole app): controls such as buttons, inputs, nav items,
- * chips and badges use 10px (rounded-md); tiles, cards and panels 12px (rounded-lg/xl);
- * sheets and dialogs 16px (rounded-2xl/3xl); icon-only buttons, rings and bars are round.
+ * Corners: 6px controls (rounded-md), 8px cards and panels (rounded-lg/xl), 12px sheets and
+ * dialogs (rounded-2xl/3xl); icon buttons, dots and bars are round.
  */
 @theme {
   --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display:
     "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.75rem;
 
-  --color-page: #f4f6f9;
+  --color-page: #f6f8fa;
   --color-surface: #ffffff;
-  --color-sunken: #eef1f5;
-  --color-ink: #141b26;
-  --color-muted: #4f5b6b;
-  --color-line: #dde3ea;
-  --color-field: #7b8594;
-  --color-accent: #1f5fd0;
-  --color-accent-strong: #184ba6;
+  --color-sunken: #f3f5f8;
+  --color-ink: #1a1f36;
+  --color-muted: #525c6e;
+  --color-line: #e3e8ee;
+  --color-field: #8a94a6;
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
   --color-accent-ink: #ffffff;
-  --color-accent-soft: #e6eefc;
-  --color-bright: #2f7bea;
-  --color-hero: #e6eefc;
-  --color-hero-ink: #141b26;
-  --color-hero-muted: #3f4b5c;
-  --color-ok: #1f6b3a;
-  --color-ok-soft: #ddf3e4;
+  --color-accent-soft: #eaf1fe;
+  --color-bright: #2563eb;
+  --color-hero: #eaf1fe;
+  --color-hero-ink: #1a1f36;
+  --color-hero-muted: #3e4a5e;
+  --color-ok: #1b6b3a;
+  --color-ok-soft: #e3f5e9;
   --color-warn: #8a4b08;
-  --color-warn-soft: #fcebcf;
+  --color-warn-soft: #fdf0d8;
   --color-danger: #b42318;
-  --color-danger-soft: #fde4e1;
+  --color-danger-soft: #fdecea;
   --color-focus: #2563eb;
 
-  /* The sidebar keeps its own dark palette in every theme except high contrast. */
-  --color-side: #0f1b2d;
-  --color-side-ink: #c9d3e3;
-  --color-side-strong: #ffffff;
-  --color-side-line: #22324b;
-  --color-side-sunken: #1b2a42;
-  --color-side-active: #22365a;
-  --color-side-active-ink: #ffffff;
-  --color-side-mark: #6aa8ff;
+  /* Sidebar: a second, slightly cooler neutral layer. */
+  --color-side: #f1f4f8;
+  --color-side-ink: #3e4a5e;
+  --color-side-strong: #1a1f36;
+  --color-side-line: #e3e8ee;
+  --color-side-sunken: #e6ebf2;
+  --color-side-active: #ffffff;
+  --color-side-active-ink: #1d4ed8;
+  --color-side-mark: #2563eb;
   --color-side-pick: #ffffff;
-  --color-side-pick-ink: #0f1b2d;
+  --color-side-pick-ink: #1a1f36;
 
-  --shadow-card: 0 1px 2px rgb(20 27 38 / 0.05), 0 8px 24px -14px rgb(20 27 38 / 0.2);
+  --shadow-card: 0 1px 1px rgb(26 31 54 / 0.04), 0 2px 6px -1px rgb(26 31 54 / 0.08);
 
   /* Chart series (validated categorical order; see docs/ARCHITECTURE.md). */
   --color-series-1: #257de0;
@@ -70,6 +71,20 @@
   --color-series-8: #ec4647;
 }
 
+/*
+ * Source colors, like Google Calendar's calendars: one per signup site, the same in every theme
+ * except high contrast. Kept outside @theme because only inline styles use them, and Tailwind
+ * drops theme variables no class uses. White text on each passes AA.
+ */
+:root {
+  --color-src-signupgenius: #c2410c;
+  --color-src-signupcom: #0f766e;
+  --color-src-googleforms: #7e22ce;
+  --color-src-ical: #0369a1;
+  --color-src-csv: #a21caf;
+  --color-src-rally: #475569;
+}
+
 [data-theme="dark"] {
   --color-series-1: #338ced;
   --color-series-2: #e76624;
@@ -79,39 +94,39 @@
   --color-series-6: #0aac23;
   --color-series-7: #9887ef;
   --color-series-8: #eb6263;
-  --color-page: #0d131c;
-  --color-surface: #151d29;
-  --color-sunken: #1c2634;
-  --color-ink: #eef2f7;
-  --color-muted: #a9b4c4;
-  --color-line: #29364a;
-  --color-field: #6f7f96;
-  --color-accent: #8db8ff;
-  --color-accent-strong: #b7d1ff;
-  --color-accent-ink: #0d131c;
-  --color-accent-soft: #1a2a44;
-  --color-bright: #6aa8ff;
-  --color-hero: #1a2a44;
-  --color-hero-ink: #eef2f7;
-  --color-hero-muted: #b4c0d2;
+  --color-page: #0e1117;
+  --color-surface: #161b22;
+  --color-sunken: #1c222b;
+  --color-ink: #eef1f6;
+  --color-muted: #a7b0be;
+  --color-line: #2a313c;
+  --color-field: #6e7887;
+  --color-accent: #7aa7ff;
+  --color-accent-strong: #a9c5ff;
+  --color-accent-ink: #0e1117;
+  --color-accent-soft: #1a2740;
+  --color-bright: #7aa7ff;
+  --color-hero: #1a2740;
+  --color-hero-ink: #eef1f6;
+  --color-hero-muted: #b4bfd0;
   --color-ok: #8be0a8;
-  --color-ok-soft: #133523;
+  --color-ok-soft: #12301f;
   --color-warn: #ffd18a;
   --color-warn-soft: #3a2a0d;
   --color-danger: #ffa79e;
   --color-danger-soft: #3d1714;
   --color-focus: #ffd166;
-  --color-side: #080d14;
-  --color-side-ink: #b4c0d2;
-  --color-side-strong: #ffffff;
-  --color-side-line: #1c2634;
-  --color-side-sunken: #131c29;
-  --color-side-active: #1a2a44;
+  --color-side: #12161d;
+  --color-side-ink: #b4bfd0;
+  --color-side-strong: #eef1f6;
+  --color-side-line: #232a34;
+  --color-side-sunken: #1c222b;
+  --color-side-active: #1a2740;
   --color-side-active-ink: #ffffff;
-  --color-side-mark: #6aa8ff;
-  --color-side-pick: #eef2f7;
-  --color-side-pick-ink: #080d14;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -14px rgb(0 0 0 / 0.6);
+  --color-side-mark: #7aa7ff;
+  --color-side-pick: #2a313c;
+  --color-side-pick-ink: #ffffff;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 8px -2px rgb(0 0 0 / 0.5);
 }
 
 [data-theme="contrast"] {
@@ -155,33 +170,73 @@
   --color-side-mark: #ffff00;
   --color-side-pick: #ffff00;
   --color-side-pick-ink: #000000;
+  --color-src-signupgenius: #ffffff;
+  --color-src-signupcom: #ffffff;
+  --color-src-googleforms: #ffffff;
+  --color-src-ical: #ffffff;
+  --color-src-csv: #ffffff;
+  --color-src-rally: #ffffff;
   --shadow-card: none;
 }
 
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+[data-theme="contrast"] {
+  color-scheme: dark;
+}
+
+/* High contrast: calendar chips go black with a white edge instead of source fills. */
+[data-theme="contrast"] .src-chip {
+  background: #000000 !important;
+  border: 1px solid #ffffff;
+}
+
 html {
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-field) var(--color-page);
   background: var(--color-page);
   color: var(--color-ink);
 }
 
 body {
   font-family: var(--font-sans);
-  letter-spacing: 0.01em;
+  accent-color: var(--color-accent);
 }
 
-/* Display headings: Segoe UI Variable Display, tight tracking, weight for hierarchy. */
-h1,
-h2,
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+/* Element defaults live in the base layer so utility classes on an element still win. */
+@layer base {
+  /* Headings: Segoe UI Variable Display, slightly tight tracking, weight for hierarchy. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  h1 {
+    font-weight: 650;
+  }
+
+  h2 {
+    font-weight: 600;
+  }
+
+  /* Tabular figures everywhere numbers line up (stats, tables, times). */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-h1 {
-  font-weight: 650;
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-h2 {
-  font-weight: 600;
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
 }
 
 /* Tactile press on buttons, off under reduced motion (see the rules at the end). */
@@ -223,9 +278,12 @@ a[data-button]:active {
   outline: none;
 }
 
-td,
-th {
-  vertical-align: middle;
+/* In the base layer so utilities such as align-top still win. */
+@layer base {
+  td,
+  th {
+    vertical-align: middle;
+  }
 }
 
 [data-reduced-motion="true"] *,

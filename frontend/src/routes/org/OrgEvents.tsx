@@ -145,7 +145,7 @@ function ShiftCard({ shift, onEdit, now }: { shift: EventShift; onEdit: () => vo
     <Card as="li">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl font-semibold">{shift.role}</h2>
+          <h2 className="text-lg font-semibold">{shift.role}</h2>
           <p className="text-sm text-muted">
             {formatShift(shift.starts_at, shift.ends_at)}
             {shift.min_age !== null && `, ${t("discover.minAge", { age: shift.min_age })}`}
@@ -156,7 +156,7 @@ function ShiftCard({ shift, onEdit, now }: { shift: EventShift; onEdit: () => vo
               {t("common.of", { a: shift.filled ?? 0, b: shift.capacity ?? "-" })}
             </span>
             {shift.source_label && (
-              <Badge tone="accent">{t("org.fromSource", { label: shift.source_label })}</Badge>
+              <Badge>{t("org.fromSource", { label: shift.source_label })}</Badge>
             )}
             <RiskBadge forecast={shift.forecast} />
           </div>

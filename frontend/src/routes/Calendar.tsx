@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { api } from "../api/client";
 import type { MySignup } from "../api/types";
+import { SourceDot } from "../components/badges";
+import { sourceColor } from "../lib/sourceColor";
 import { Icon } from "../components/Icon";
 import { Button, EmptyState, ErrorState, Loading, PageHeader } from "../components/ui";
 import { buttonClass } from "../components/buttonClass";
@@ -28,16 +30,20 @@ function ShiftChip({ s }: { s: MySignup }) {
   return (
     <Link
       to={`/opportunity/${s.shift.opportunity_id}`}
-      className={`block rounded border-l-4 bg-sunken px-2 py-1 text-sm text-ink hover:bg-accent-soft ${clash ? "border-danger" : "border-accent"}`}
+      className={`src-chip block rounded-md px-1.5 py-1 text-sm text-white hover:brightness-110 ${clash ? "outline-2 outline-offset-1 outline-danger" : ""}`}
+      style={{ background: sourceColor(s.shift.source_type) }}
     >
-      <span className="font-semibold">{formatTime(s.shift.starts_at)}</span> {s.shift.title}
-      {s.status === "attended" && <span className="text-ok"> ({t("status.attended")})</span>}
-      {clash && (
-        <span className="block font-medium text-danger">
-          <Icon name="alert" className="mr-1 h-3.5 w-3.5" />
-          {t("calendar.conflict")}: {t("calendar.conflictWith", { title: clash.title })}
-        </span>
-      )}
+      <span className="block min-w-0">
+        <span className="tabular font-semibold">{formatTime(s.shift.starts_at)}</span>{" "}
+        {s.shift.title}
+        {s.status === "attended" && <span> ({t("status.attended")})</span>}
+        {clash && (
+          <span className="mt-0.5 block rounded-sm bg-surface px-1 font-medium text-danger">
+            <Icon name="alert" className="mr-1 h-3.5 w-3.5" />
+            {t("calendar.conflict")}: {t("calendar.conflictWith", { title: clash.title })}
+          </span>
+        )}
+      </span>
     </Link>
   );
 }
@@ -74,6 +80,7 @@ export default function Calendar() {
   );
   const move = (dir: number) => setAnchor((d) => new Date(d.getFullYear(), d.getMonth() + dir, 1));
   const todayKey = dayKey(new Date());
+  const sourceTypes = [...new Set((data ?? []).map((s) => s.shift.source_type))].sort();
 
   return (
     <>
@@ -103,6 +110,16 @@ export default function Calendar() {
             {periodLabel}
           </h2>
         </div>
+        {sourceTypes.length > 0 && (
+          <ul aria-label={t("calendar.legend")} className="flex flex-wrap gap-x-4 gap-y-1">
+            {sourceTypes.map((type) => (
+              <li key={type} className="flex items-center gap-1.5 text-sm text-ink">
+                <SourceDot type={type} />
+                {t(`sourceTypes.${type}`, { defaultValue: type })}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
       {isLoading ? (
         <Loading />
@@ -133,7 +150,7 @@ export default function Calendar() {
                         className={`h-28 border border-line p-1 align-top ${outside ? "bg-sunken" : "bg-surface"}`}
                       >
                         <div
-                          className={`text-xs font-semibold ${dayKey(d) === todayKey ? "text-accent" : outside ? "text-muted" : "text-ink"}`}
+                          className={`tabular mb-1 grid h-7 w-7 place-items-center rounded-full text-sm font-semibold ${dayKey(d) === todayKey ? "bg-accent text-accent-ink" : outside ? "text-muted" : "text-ink"}`}
                         >
                           {d.getDate()}
                         </div>

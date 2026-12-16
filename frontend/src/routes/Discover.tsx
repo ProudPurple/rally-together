@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, ApiError } from "../api/client";
 import type { FeedFilters } from "../api/types";
+import { SourceDot } from "../components/badges";
 import { OpportunityCardView } from "../components/OpportunityCardView";
 import {
   Button,
@@ -83,7 +84,12 @@ export default function Discover() {
                 {facets.data.source_types.map((s) => (
                   <Checkbox
                     key={s}
-                    label={t(`sourceTypes.${s}`, { defaultValue: s })}
+                    label={
+                      <span className="inline-flex items-center gap-2">
+                        <SourceDot type={s} />
+                        {t(`sourceTypes.${s}`, { defaultValue: s })}
+                      </span>
+                    }
                     checked={filters.source_types?.includes(s) ?? false}
                     onChange={() => toggle("source_types", s)}
                   />

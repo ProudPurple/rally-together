@@ -53,16 +53,16 @@ export function MobileShell({ mode, helpLink }: { mode: Mode; helpLink: string }
           className="flex min-w-0 items-center gap-2 rounded-md text-ink"
         >
           <Logo className="h-9 w-9 shrink-0" />
-          <span className="truncate font-display text-lg font-semibold">{t("app.name")}</span>
+          <span className="truncate text-lg font-semibold">{t("app.name")}</span>
         </Link>
         <Link
           to={helpLink}
           data-tour="help"
           aria-label={t("nav.helpButton")}
           title={t("nav.helpButton")}
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-lg font-bold text-accent shadow-card hover:bg-accent-soft"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-accent shadow-card hover:bg-accent-soft"
         >
-          ?
+          <Icon name="questionMark" className="h-5 w-5" strokeWidth={2.4} />
         </Link>
       </header>
       <Banners />
@@ -140,7 +140,7 @@ function MoreSheet({
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-[#141b26]/50" />
+        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-black/50" />
         <RadixDialog.Content aria-describedby={undefined} asChild>
           <motion.div
             initial={{ y: "100%" }}
@@ -150,7 +150,7 @@ function MoreSheet({
           >
             <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" aria-hidden="true" />
             <div className="mb-4 flex items-center justify-between">
-              <RadixDialog.Title className="font-display text-2xl font-semibold">
+              <RadixDialog.Title className="text-xl font-semibold">
                 {t("nav.more")}
               </RadixDialog.Title>
               <RadixDialog.Close
@@ -178,7 +178,7 @@ function MoreSheet({
                       },
                     })
                   }
-                  className={`rounded-sm px-2 py-2 font-semibold ${mode === m ? "bg-accent text-accent-ink shadow-sm" : "text-ink hover:bg-surface"}`}
+                  className={`rounded-sm px-2 py-2 font-semibold ${mode === m ? "bg-accent text-accent-ink shadow-card" : "text-ink hover:bg-surface"}`}
                 >
                   {t(`nav.${m}`)}
                 </button>

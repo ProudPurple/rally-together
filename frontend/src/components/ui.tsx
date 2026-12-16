@@ -6,7 +6,6 @@ import {
   type ReactNode,
   type SelectHTMLAttributes,
 } from "react";
-import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { buttonClass, type Variant } from "./buttonClass";
@@ -30,39 +29,64 @@ export const Button = forwardRef<
   );
 });
 
-/** White tile with 12px corners, a hairline border and a soft tinted shadow. */
+/** White panel with 8px corners, a hairline border and a soft offset shadow. */
 export function Card({
   children,
   className = "",
   as: Tag = "section",
-  rise,
   ...rest
 }: {
   children: ReactNode;
   className?: string;
   as?: "section" | "div" | "article" | "li";
-  /** Position in a grid of tiles: the tile fades up after the ones before it. */
-  rise?: number;
   "aria-labelledby"?: string;
 }) {
-  const classes = `rounded-lg border border-line bg-surface p-5 shadow-card ${className}`;
-  if (rise === undefined)
-    return (
-      <Tag className={classes} {...rest}>
-        {children}
-      </Tag>
-    );
-  const Moving = motion[Tag];
   return (
-    <Moving
-      className={classes}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: rise * 0.05 }}
+    <Tag
+      className={`rounded-lg border border-line bg-surface p-5 shadow-card ${className}`}
       {...rest}
     >
       {children}
-    </Moving>
+    </Tag>
+  );
+}
+
+/**
+ * One key number: a label, the value in large tabular figures and an optional line under it.
+ * `progress` (0 to 1) draws a thin bar for goal-style numbers; the text always says the same.
+ */
+export function StatCard({
+  label,
+  value,
+  note,
+  progress,
+  as = "li",
+}: {
+  label: string;
+  value: string;
+  note?: string;
+  progress?: number;
+  as?: "li" | "div" | "section";
+}) {
+  return (
+    <Card as={as} className="flex flex-col gap-1">
+      <p className="text-sm font-semibold text-muted">{label}</p>
+      <p className="tabular text-[2rem] leading-tight font-semibold tracking-tight text-ink">
+        {value}
+      </p>
+      {progress !== undefined && <ProgressBar value={progress} />}
+      {note && <p className="text-sm text-muted">{note}</p>}
+    </Card>
+  );
+}
+
+/** Thin decorative bar; the number next to it carries the meaning for screen readers. */
+export function ProgressBar({ value }: { value: number }) {
+  const pct = Math.max(0, Math.min(1, value)) * 100;
+  return (
+    <div aria-hidden="true" className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-sunken">
+      <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+    </div>
   );
 }
 
@@ -123,7 +147,7 @@ export function PageHeader({
 }) {
   const { t } = useTranslation();
   return (
-    <header className="mt-2 mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className="mt-1 mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         {crumbs.length > 0 && (
           <nav aria-label={t("nav.breadcrumbs")} className="mb-1 text-sm text-muted">
@@ -143,7 +167,7 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <h1 className="text-3xl text-ink md:text-4xl">{title}</h1>
+        <h1 className="text-[1.75rem] leading-tight text-ink">{title}</h1>
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
@@ -282,7 +306,7 @@ export function Checkbox({
   label,
   help,
   ...input
-}: { label: string; help?: string } & InputHTMLAttributes<HTMLInputElement>) {
+}: { label: ReactNode; help?: string } & InputHTMLAttributes<HTMLInputElement>) {
   const id = useId();
   return (
     <div className="flex items-start gap-2">
@@ -303,56 +327,6 @@ export function Checkbox({
           </p>
         )}
       </div>
-    </div>
-  );
-}
-
-/** Circular progress meter with the value also written as text. `onHero` styles it for the Home welcome panel. */
-export function ProgressRing({
-  value,
-  max,
-  label,
-  onHero = false,
-  size = 112,
-}: {
-  value: number;
-  max: number;
-  label: string;
-  onHero?: boolean;
-  /** Diameter in pixels; tiles use a smaller ring than a full-width panel. */
-  size?: number;
-}) {
-  const pct = max > 0 ? Math.min(1, value / max) : 0;
-  const r = 40;
-  const c = 2 * Math.PI * r;
-  const ink = onHero ? "var(--color-hero-ink)" : "var(--color-ink)";
-  return (
-    <div className="flex items-center gap-4">
-      <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={label}>
-        <circle
-          cx="50"
-          cy="50"
-          r={r}
-          fill="none"
-          stroke={onHero ? "var(--color-surface)" : "var(--color-sunken)"}
-          strokeWidth="11"
-        />
-        <circle
-          cx="50"
-          cy="50"
-          r={r}
-          fill="none"
-          stroke="var(--color-bright)"
-          strokeWidth="11"
-          strokeDasharray={`${c * pct} ${c}`}
-          strokeLinecap="round"
-          transform="rotate(-90 50 50)"
-        />
-        <text x="50" y="56" textAnchor="middle" fontSize="18" fontWeight="700" fill={ink}>
-          {Math.round(pct * 100)}%
-        </text>
-      </svg>
-      <p className={onHero ? "text-lg text-hero-muted" : "text-muted"}>{label}</p>
     </div>
   );
 }

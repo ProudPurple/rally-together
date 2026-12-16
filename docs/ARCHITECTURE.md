@@ -68,19 +68,20 @@ The public docs at developer.signupgenius.com publish only the base URL (`https:
 
 ## Visual design
 
-The look is "Slate workspace" (chosen 2026-12-15 from three previews; the chosen one is kept in `docs/design-directions/b-slate-workspace.html`). It replaced the earlier GoWish-style cream page and serif headings. The rules come from the design-taste skill we used for the overhaul:
+The look is a clean, standard dashboard (chosen 2026-12-16 on a side-by-side page of three directions; the team picked the familiar one on purpose). Its quality bar is Stripe's dashboard and Google Calendar / Classroom. The picked sketch is kept in `.impeccable/mocks/decision/canon.html`, the direction contract in `.impeccable/surfaces/`, and the full design system in `DESIGN.md`. It replaced "Slate workspace" (navy sidebar).
 
-- A dark navy sidebar (`#0F1B2D`) with an icon and a label for every link. The active link gets a lighter fill and a 3px bar on its left edge, so it is shown by shape as well as color.
-- A cool light-gray workspace (`#F4F6F9`), white tiles with a hairline border and a soft navy-tinted shadow, and one accent: cobalt (`#1F5FD0`) for buttons, links and the progress rings. Green, amber and red appear only as status colors and always come with text or an icon.
-- Sans-serif type throughout (Segoe UI Variable Display for headings, Segoe UI Variable Text for body). These are Windows system fonts, so nothing downloads and the app works offline.
-- One corner scale: 10px for controls (buttons, inputs, nav links, badges), 12px for tiles and cards, 16px for sheets and dialogs. Only icon-only buttons, rings and fill bars are round.
-- Dashboards are grids of tiles of different sizes instead of a hero banner and three equal cards: Home has "Your next shifts" (two rows tall), goal progress, verified hours and recent alerts, then suggestions as compact rows. The Organization Dashboard has a fill-rate tile and four number tiles, then shifts at risk next to upcoming events.
-- Buttons press down 1px when clicked. Reduce motion in Settings (or the Windows setting) turns that and every other transition off.
+- A light sidebar (`#F1F4F8`), one step cooler than the page, with an icon and label for every link. The current page sits on a raised white tile with blue text and a bolder icon, so it is shown by shape and weight as well as color.
+- A cool near-white page (`#F6F8FA`), white cards with a hairline border and a soft offset shadow, slate text (`#1A1F36`), and one accent: blue (`#2563EB`) for primary buttons, links, selection and progress bars only.
+- The one signature is source colors, the way Google Calendar colors calendars: SignUpGenius, SignUp.com, Google Forms, iCal and CSV each keep one color (`--color-src-*`, `lib/sourceColor.ts`) as a dot on every badge, list row and calendar entry. A dot always sits next to the source's name, so color is never the only cue.
+- Dashboards open with a row of key numbers (`StatCard`: label, large tabular number, optional thin progress bar), then lists. Home lists the next shifts with a calendar-style date block and the source of each; the Organization Dashboard lists shifts at risk as rows next to upcoming events.
+- One sans family (Segoe UI Variable, Display for headings), a tight 1.125 to 1.2 type scale, tabular figures for numbers. Windows system fonts, so nothing downloads and the app works offline.
+- Corners: 6px controls, 8px cards, 12px sheets and dialogs.
+- Motion only shows a change of state: the sidebar and mobile tab highlight slide to the new page in 200ms, and the mobile More sheet slides up. Reduce motion (or the Windows setting) turns both off. The earlier staggered tile fade-in was removed.
 - New text keeps the earlier rules: no emoji, no non-ASCII symbols, no em-dashes.
 
-Icons come from Phosphor (`@phosphor-icons/react`) behind `components/Icon.tsx`, so screens name icons in our own words and the library can change in one file. Motion (`motion`) runs three small animations: dashboard tiles fade up one after another (`Card`'s `rise` prop), the sidebar and mobile tab highlight slides to the new page (a shared `layoutId`), and the mobile More sheet slides up. `ThemeProvider` wraps the app in `MotionConfig`, so the Reduce motion setting turns them all off, and so does the Windows setting. Both libraries were added 2026-12-15 with the team's OK.
+Icons come from Phosphor (`@phosphor-icons/react`) behind `components/Icon.tsx`; animation uses Motion (`motion`). Both were added 2026-12-15 with the team's OK.
 
-Contrast ratios (light theme): ink on page 16.0, on card 17.3, on sunken 15.3; muted text on page 6.4, on card 6.9, on sunken 6.1; button text on cobalt 5.8; cobalt links on card 5.8, on page 5.4; cobalt on its tint 5.0; sidebar text 11.5, active link 12.1; ok 5.6, warn 5.8, danger 5.4 on their tints. Dark theme: ink 16.6, muted 8.9, accent 9.3, sidebar text 10.6. High contrast keeps black, white and yellow, with a yellow active link in the sidebar. All tokens are in `frontend/src/styles/index.css`.
+Contrast ratios (light theme): ink on page 15.3, on card 16.2, on sunken 14.9; muted text on page 6.3, on card 6.7; button text on blue 5.2; blue links on card 5.2, on page 4.9; blue on its tint 4.6; sidebar text 8.1, current link 6.7; ok 5.8, warn 6.0, danger 5.8 on their tints. White on each source color: 5.2 to 7.6. Dark theme: ink 15.3, muted 7.9, accent 7.3, sidebar text 9.8. High contrast keeps black, white and yellow, and draws every source dot in white. All tokens are in `frontend/src/styles/index.css`.
 
 ## Mobile view
 
