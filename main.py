@@ -17,7 +17,7 @@ from typing import Any
 
 import webview
 
-from backend import deeplink, logging_setup
+from backend import deeplink, logging_setup, unblock
 from backend.api import Api, window_size
 from backend.config import DEV_URL, app_data_dir, frontend_dist, use_bundled_browsers
 from backend.db.session import Database
@@ -52,6 +52,7 @@ def main() -> None:
     data_dir = app_data_dir()
     log_path = logging_setup.configure(data_dir)
     log.info("Starting Rally Together (dev=%s), data folder %s", dev, data_dir)
+    unblock.unblock_bundle()  # a downloaded zip marks every DLL; .NET won't load marked ones
     if bundled := use_bundled_browsers():
         log.info("Using the bundled Chromium in %s as the last-resort browser", bundled)
     db = Database(data_dir / "rally.db")

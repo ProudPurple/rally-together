@@ -243,6 +243,14 @@ Made with the impeccable design skill: a product brief (`PRODUCT.md`), a side-by
 - Fixed: table cells could not be top-aligned (a global rule beat Tailwind's `align-top`), so calendar day numbers floated mid-cell.
 - The browser preview's kiosk now shows real, scannable QR codes. `scripts/gen_mock_qr.py` draws them with the same library the app uses and stores them in `frontend/src/api/mockQrData.ts`.
 
+## Fix: downloaded build would not open (2026-12-16)
+
+A zip downloaded from GitHub and unzipped with Explorer gives every file Windows' "downloaded from the internet" mark, and .NET Framework then refused to load `Python.Runtime.dll`, so the window never opened ("Failed to resolve Python.Runtime.Loader.Initialize").
+
+- `backend/unblock.py` removes the mark from the app's own .dll, .exe and .pyd files at startup (packaged Windows build only).
+- `scripts/build.py` writes `RallyTogether.exe.config` with `loadFromRemoteSources`, so .NET loads the file even if the folder is read-only.
+- Tested by marking every file in an unzipped build: the app cleared 110 marks and opened normally.
+
 ## Known bugs
 
 None open.

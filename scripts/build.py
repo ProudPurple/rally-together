@@ -122,6 +122,22 @@ def pyinstaller_args(icon: Path) -> list[str]:
     return args
 
 
+# Lets .NET Framework load Python.Runtime.dll (pywebview's bridge) even when Windows has
+# marked the unzipped files as downloaded and the app can't clear the mark itself.
+EXE_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <runtime>
+    <loadFromRemoteSources enabled="true"/>
+  </runtime>
+</configuration>
+"""
+
+
+def write_exe_config() -> None:
+    """Write ``RallyTogether.exe.config`` next to the exe."""
+    (APP_DIR / f"{NAME}.exe.config").write_text(EXE_CONFIG, encoding="utf-8")
+
+
 def bundle_chromium() -> None:
     """Copy Playwright's Chromium into ``dist/RallyTogether/ms-playwright``.
 
@@ -152,6 +168,7 @@ def main() -> None:
         build_ui()
     icon = draw_icon(BUILD / "rally.ico")
     pyinstaller.run(pyinstaller_args(icon))
+    write_exe_config()
     if args.bundle_chromium:
         bundle_chromium()
     print(f"Built {APP_DIR / (NAME + '.exe')}")
